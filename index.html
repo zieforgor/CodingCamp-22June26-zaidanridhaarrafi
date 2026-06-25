@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Warning banner for storage/load errors -->
+  <div id="warning-banner" class="warning-banner" role="alert" aria-live="polite" hidden></div>
+
+  <!-- Header: Balance Display -->
+  <header class="app-header">
+    <h1 class="app-title">Expense &amp; Budget Visualizer</h1>
+
+    <!-- ThemeToggle -->
+    <div id="theme-toggle-container" class="theme-toggle"></div>
+
+    <!-- Balance Display -->
+    <div id="balance-display-container" class="balance-display" aria-label="Total balance">
+      <span class="balance-label">Total Balance</span>
+      <span id="balance-amount" class="balance-amount">$0.00</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ── Left column ─────────────────────────────────────── -->
+    <div class="col-left">
+
+      <!-- Input Form -->
+      <section class="form-section" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="section-heading">Add Expense</h2>
+        <div id="transaction-form-container" class="transaction-form"></div>
+      </section>
+
+      <!-- Category Manager -->
+      <section id="category-manager-container" class="category-manager" aria-labelledby="category-heading">
+        <h2 id="category-heading" class="section-heading">Manage Categories</h2>
+        <div id="category-manager-content"></div>
+      </section>
+
+      <!-- Budget Limits -->
+      <section id="budget-limits-container" class="budget-limits" aria-labelledby="budget-heading">
+        <h2 id="budget-heading" class="section-heading">Budget Limits</h2>
+        <div id="budget-limits-content"></div>
+      </section>
+
+    </div><!-- /.col-left -->
+
+    <!-- ── Right column ────────────────────────────────────── -->
+    <div class="col-right">
+
+      <!-- Transaction List -->
+      <section class="list-section" aria-labelledby="list-heading">
+        <h2 id="list-heading" class="section-heading">Expenses</h2>
+
+        <!-- Sort Controls -->
+        <div id="sort-controls-container" class="sort-controls"></div>
+
+        <!-- Transaction List -->
+        <div id="transaction-list-container" class="transaction-list" role="list">
+          <p class="empty-state">No expenses recorded yet.</p>
+        </div>
+      </section>
+
+      <!-- Chart Section -->
+      <section class="chart-section" aria-labelledby="chart-heading">
+        <h2 id="chart-heading" class="section-heading">Spending Distribution</h2>
+        <div id="chart-container" class="chart-container">
+          <canvas id="spending-chart" width="400" height="400" aria-label="Spending distribution pie chart" role="img"></canvas>
+        </div>
+      </section>
+
+      <!-- Summary View -->
+      <section id="summary-view-container" class="summary-view" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="section-heading">Monthly Summary</h2>
+        <div id="summary-content"></div>
+      </section>
+
+    </div><!-- /.col-right -->
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
